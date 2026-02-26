@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Market Insights | Waleed Nafisah Real Estate</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../css/style.css"/>
+  <style>
+    .ins-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+    .ins-card{background:#fff;border-radius:4px;overflow:hidden;box-shadow:var(--shadow-card);transition:var(--transition);cursor:pointer}
+    .ins-card:hover{transform:translateY(-5px);box-shadow:0 12px 40px rgba(10,31,68,.14)}
+    .ins-img{height:200px;background:linear-gradient(160deg,var(--navy-mid),var(--navy));display:flex;align-items:center;justify-content:center;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.25);font-weight:600}
+    .ins-body{padding:24px 26px 28px}
+    .ins-tag{display:inline-block;padding:4px 10px;background:rgba(201,168,76,.1);color:var(--gold-dim);font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;border-radius:100px;margin-bottom:10px;border:1px solid rgba(201,168,76,.2)}
+    .ins-title{font-family:'Playfair Display',serif;font-size:19px;font-weight:700;color:var(--navy);line-height:1.3;margin-bottom:10px}
+    .ins-excerpt{font-size:14px;color:var(--gray-text);line-height:1.7;margin-bottom:16px}
+    .ins-footer{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--gray-mid);border-top:1px solid var(--gray-light);padding-top:14px}
+    .ins-read{color:var(--navy);font-weight:600;transition:var(--transition)}
+    .ins-read:hover{color:var(--gold)}
+    /* Article Modal */
+    .art-modal-overlay{display:none;position:fixed;inset:0;background:rgba(10,31,68,.85);z-index:2000;overflow-y:auto;padding:40px 20px}
+    .art-modal-overlay.open{display:flex;align-items:flex-start;justify-content:center}
+    .art-modal{background:#fff;max-width:760px;width:100%;border-radius:4px;overflow:hidden;margin:auto;position:relative}
+    .art-close{position:absolute;top:16px;right:16px;z-index:10;width:36px;height:36px;background:rgba(0,0,0,.5);color:#fff;border:none;border-radius:50%;font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:var(--transition)}
+    .art-close:hover{background:var(--navy)}
+    .art-header{padding:40px 40px 24px;border-bottom:1px solid var(--gray-light)}
+    .art-body{padding:32px 40px 48px;font-size:15px;line-height:1.9;color:var(--gray-text)}
+    .art-body h3{font-family:'Playfair Display',serif;font-size:20px;color:var(--navy);margin:24px 0 10px}
+    .art-body p{margin-bottom:16px}
+    @media(max-width:1024px){.ins-grid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:768px){.ins-grid{grid-template-columns:1fr}.art-header,.art-body{padding:24px}}
+  </style>
+</head>
+<body>
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <div class="breadcrumb"><a href="../index.html">Home</a><span>/</span>Insights</div>
+    <span class="section-label">Market Intelligence</span>
+    <h1>Stay Ahead of the Market</h1>
+    <p>Charlotte commercial real estate news, trends, and investment insights from Waleed Nafisah Real Estate.</p>
+  </div>
+</div>
+
+<section class="section"><div class="section-inner">
+  <div class="ins-grid">
+    <div class="ins-card reveal" onclick="openArticle('a1')">
+      <div class="ins-img">Article Image</div>
+      <div class="ins-body">
+        <div class="ins-tag">Market Update</div>
+        <div class="ins-title">Charlotte CRE Market Outlook — 2025</div>
+        <p class="ins-excerpt">An in-depth look at vacancy rates, absorption trends, and where the biggest opportunities are emerging across Charlotte's major commercial submarkets this year.</p>
+        <div class="ins-footer"><span>January 15, 2025</span><span class="ins-read">Read Article →</span></div>
+      </div>
+    </div>
+    <div class="ins-card reveal" onclick="openArticle('a2')">
+      <div class="ins-img">Article Image</div>
+      <div class="ins-body">
+        <div class="ins-tag">Investment Tips</div>
+        <div class="ins-title">5 Things to Know Before Buying Commercial Property in Charlotte</div>
+        <p class="ins-excerpt">From CAP rates to due diligence timelines and zoning considerations — the essential knowledge every first-time commercial buyer in Charlotte needs.</p>
+        <div class="ins-footer"><span>January 8, 2025</span><span class="ins-read">Read Article →</span></div>
+      </div>
+    </div>
+    <div class="ins-card reveal" onclick="openArticle('a3')">
+      <div class="ins-img">Article Image</div>
+      <div class="ins-body">
+        <div class="ins-tag">Charlotte CRE</div>
+        <div class="ins-title">Why Charlotte Is One of the Southeast's Fastest Growing Commercial Markets</div>
+        <p class="ins-excerpt">Population growth, corporate relocations, and infrastructure investment are driving unprecedented demand for commercial real estate in the Queen City.</p>
+        <div class="ins-footer"><span>December 28, 2024</span><span class="ins-read">Read Article →</span></div>
+      </div>
+    </div>
+    <div class="ins-card reveal" onclick="openArticle('a4')">
+      <div class="ins-img">Article Image</div>
+      <div class="ins-body">
+        <div class="ins-tag">Seller Tips</div>
+        <div class="ins-title">How to Price Your Commercial Property Right the First Time</div>
+        <p class="ins-excerpt">Overpricing is the #1 mistake commercial sellers make. Here's how to use data, comps, and market timing to price your asset for maximum value and minimum time on market.</p>
+        <div class="ins-footer"><span>December 10, 2024</span><span class="ins-read">Read Article →</span></div>
+      </div>
+    </div>
+    <div class="ins-card reveal" onclick="openArticle('a5')">
+      <div class="ins-img">Article Image</div>
+      <div class="ins-body">
+        <div class="ins-tag">Investment Tips</div>
+        <div class="ins-title">Understanding CAP Rates: What Every Charlotte Investor Should Know</div>
+        <p class="ins-excerpt">CAP rate is the most commonly cited metric in commercial real estate — but it's also widely misunderstood. Here's a plain-English breakdown for Charlotte investors.</p>
+        <div class="ins-footer"><span>November 22, 2024</span><span class="ins-read">Read Article →</span></div>
+      </div>
+    </div>
+    <div class="ins-card reveal" onclick="openArticle('a6')">
+      <div class="ins-img">Article Image</div>
+      <div class="ins-body">
+        <div class="ins-tag">Charlotte CRE</div>
+        <div class="ins-title">Top 5 Charlotte Submarkets for Commercial Investment in 2025</div>
+        <p class="ins-excerpt">Not all Charlotte neighborhoods are created equal for commercial investment. Here's our breakdown of the five submarkets with the strongest fundamentals heading into 2025.</p>
+        <div class="ins-footer"><span>November 5, 2024</span><span class="ins-read">Read Article →</span></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<!-- ARTICLE MODALS -->
+<div class="art-modal-overlay" id="modalA">
+  <div class="art-modal">
+    <button class="art-close" onclick="closeArticle()">✕</button>
+    <div class="art-header">
+      <div style="display:inline-block;padding:4px 10px;background:rgba(201,168,76,.1);color:var(--gold-dim);font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;border-radius:100px;margin-bottom:10px;border:1px solid rgba(201,168,76,.2)" id="artTag"></div>
+      <h2 style="font-family:'Playfair Display',serif;font-size:28px;color:var(--navy);line-height:1.3;margin-bottom:10px" id="artTitle"></h2>
+      <p style="font-size:12px;color:var(--gray-mid)" id="artDate"></p>
+    </div>
+    <div class="art-body" id="artBody"></div>
+  </div>
+</div>
+
+<script src="../js/listings-data.js"></script><script src="../js/shared.js"></script>
+<script>
+  renderNavbar('insights'); renderFooter(); initReveal();
+
+  const ARTICLES = {
+    a1: { tag:'Market Update', title:'Charlotte CRE Market Outlook — 2025', date:'January 15, 2025', body:`
+      <p>Charlotte's commercial real estate market continues to show resilience and opportunity heading into 2025. Despite elevated interest rates, investor demand across key property types remains strong, driven by the city's exceptional population growth, corporate relocation activity, and infrastructure investment.</p>
+      <h3>Office Market</h3>
+      <p>The Uptown and South End office corridors remain the strongest performers, with Class A vacancy stabilizing around 12%. Suburban office product in Ballantyne and University City continues to attract tenants seeking quality space at lower rents than Uptown.</p>
+      <h3>Industrial & Flex</h3>
+      <p>Industrial remains the standout asset class. Steele Creek and the I-85 corridor are seeing continued absorption driven by distribution, e-commerce, and light manufacturing demand. Available product is at historically low levels, pushing rents higher.</p>
+      <h3>Retail</h3>
+      <p>Well-located neighborhood retail continues to outperform. NoDa, South End, and Plaza Midwood are seeing strong foot traffic and low vacancy. Strip centers anchored by grocery or service tenants are highly sought after.</p>
+      <h3>Investment Sales</h3>
+      <p>Transaction volume has moderated from the peak years, but quality assets in core locations continue to trade at historically strong values. Buyers with capital and a long-term view are finding real opportunities in 2025.</p>` },
+    a2: { tag:'Investment Tips', title:'5 Things to Know Before Buying Commercial Property in Charlotte', date:'January 8, 2025', body:`
+      <p>Buying commercial real estate is fundamentally different from buying a home — the stakes are higher, the analysis is deeper, and the process takes longer. Here's what every first-time Charlotte CRE buyer needs to understand before making an offer.</p>
+      <h3>1. Understand the CAP Rate</h3>
+      <p>The capitalization rate (CAP rate) is your starting point for evaluating any income-producing property. It's calculated as Net Operating Income divided by purchase price. Know what CAP rates are trading at in your target submarket before evaluating any specific deal.</p>
+      <h3>2. Due Diligence Takes Time — Budget for It</h3>
+      <p>Commercial due diligence typically includes Phase I environmental, property condition assessment, title search, zoning review, lease review, and financial audit. Plan for 30–45 days minimum and budget $5,000–$15,000 in due diligence costs.</p>
+      <h3>3. Zoning Matters Enormously</h3>
+      <p>Unlike residential, commercial properties are strictly governed by zoning ordinances. Always confirm the current zoning allows your intended use before getting too far into a deal. Rezoning is possible but expensive and time-consuming.</p>
+      <h3>4. Financing Is Different</h3>
+      <p>Commercial loans typically require 25–30% down, have shorter amortization periods, and are underwritten based on the property's income, not just your personal financials. Get pre-qualified with a commercial lender early in the process.</p>
+      <h3>5. Work With a Specialist</h3>
+      <p>Commercial real estate requires different expertise than residential. Work with an agent who understands CAP rates, lease structures, due diligence, and commercial market dynamics — not just a residential agent dabbling in commercial deals.</p>` },
+    a3: { tag:'Charlotte CRE', title:"Why Charlotte Is One of the Southeast's Fastest Growing Commercial Markets", date:'December 28, 2024', body:`
+      <p>Charlotte has emerged as one of the most compelling commercial real estate markets in the entire Southeast — and the fundamentals behind the growth show no sign of slowing down.</p>
+      <h3>Population Growth</h3>
+      <p>The Charlotte-Concord-Gastonia MSA has added over 100,000 residents annually for several consecutive years, making it one of the fastest growing metro areas in the nation. More people means more demand for every commercial property type — retail, office, industrial, and multi-family.</p>
+      <h3>Corporate Relocations</h3>
+      <p>Charlotte has attracted significant corporate investment, particularly in financial services, healthcare, and technology. Major employers including Bank of America, Wells Fargo, Truist, Atrium Health, and Honeywell anchor an enormous employment base that drives office and retail demand.</p>
+      <h3>Infrastructure Investment</h3>
+      <p>Billions in infrastructure investment — including light rail expansion, I-485 completion, and Charlotte Douglas International Airport expansion — are improving connectivity across the metro and opening new development corridors.</p>
+      <h3>Business-Friendly Environment</h3>
+      <p>North Carolina's business-friendly tax environment, relatively affordable cost of living, and quality workforce continue to attract companies and investors from higher-cost coastal markets. This trend is accelerating, not slowing.</p>
+      <h3>The Bottom Line</h3>
+      <p>For commercial real estate investors, Charlotte offers a rare combination of strong demand fundamentals, a growing population, and still-accessible pricing relative to markets like Atlanta, Nashville, and Austin. The window to buy at current values may not stay open much longer.</p>` },
+    a4: { tag:'Seller Tips', title:'How to Price Your Commercial Property Right the First Time', date:'December 10, 2024', body:`
+      <p>The most common — and most costly — mistake commercial sellers make is overpricing their property at listing. Here's why it matters and how to price correctly from day one.</p>
+      <h3>Why Overpricing Hurts You</h3>
+      <p>When a property is overpriced, sophisticated commercial buyers (and their brokers) pass immediately. The listing sits. Days on market accumulate. Eventually, you reduce the price — but now buyers wonder why it's been sitting and use that as further leverage.</p>
+      <h3>How Pricing Is Determined</h3>
+      <p>For income-producing properties, value is typically determined by the income approach: Net Operating Income divided by the prevailing CAP rate for that property type and submarket. For vacant properties, comparables and replacement cost are primary drivers.</p>
+      <h3>The Right Approach</h3>
+      <p>Price at — or very slightly above — the value a reasonable buyer will derive from market analysis. This generates immediate interest, creates potential competition between buyers, and results in a faster sale at a higher net price than chasing the market down.</p>
+      <h3>Work With Your Broker</h3>
+      <p>A knowledgeable commercial broker will provide a data-backed Comparative Market Analysis that shows you exactly where the market is. Trust the data, not wishful thinking about what your property "should" be worth.</p>` },
+    a5: { tag:'Investment Tips', title:'Understanding CAP Rates: What Every Charlotte Investor Should Know', date:'November 22, 2024', body:`
+      <p>The capitalization rate — or CAP rate — is the single most cited metric in commercial real estate. Yet it's widely misunderstood, and misapplying it can lead to costly investment mistakes.</p>
+      <h3>What Is a CAP Rate?</h3>
+      <p>CAP rate = Net Operating Income (NOI) ÷ Property Value (or Purchase Price). It represents the return you'd earn on a property if you paid all cash — before financing costs. A $1,000,000 property generating $62,000 in NOI has a 6.2% CAP rate.</p>
+      <h3>What It Tells You</h3>
+      <p>CAP rates reflect perceived risk and local market conditions. Lower CAP rates = lower perceived risk and/or stronger market (prime Uptown assets may trade at 5%). Higher CAP rates = higher perceived risk and/or weaker submarket (suburban industrial may trade at 7–8%).</p>
+      <h3>What It Doesn't Tell You</h3>
+      <p>CAP rate doesn't account for your financing costs, future rent growth potential, capital expenditure needs, or vacancy risk. A 7% CAP rate deal with a leaky roof and aging HVAC may perform worse than a 5.5% CAP rate deal with a 10-year NNN lease to a national tenant.</p>
+      <h3>Charlotte Context</h3>
+      <p>In Charlotte's current market, expect 5.5–7% CAP rates across most commercial asset classes depending on submarket, property quality, and lease term. Industrial and multi-family in core submarkets tend to compress tightest.</p>` },
+    a6: { tag:'Charlotte CRE', title:'Top 5 Charlotte Submarkets for Commercial Investment in 2025', date:'November 5, 2024', body:`
+      <p>Charlotte spans a large metro area with dramatically different commercial real estate dynamics by submarket. Here are the five areas offering the strongest fundamentals for commercial investors heading into 2025.</p>
+      <h3>1. South End</h3>
+      <p>The undisputed hottest submarket. Light rail access, young demographic, restaurant/retail boom, and ongoing residential development make South End a premium location for retail, office, and mixed-use investments. Premium pricing reflects the demand.</p>
+      <h3>2. Steele Creek</h3>
+      <p>Charlotte's industrial heartland. I-485 access, proximity to Charlotte Douglas Airport, and explosive residential growth in the surrounding area make Steele Creek the top submarket for industrial and flex investment. Still relative value compared to some coastal markets.</p>
+      <h3>3. University City</h3>
+      <p>Anchored by UNC Charlotte and growing rapidly. Strong retail demand, expanding student and young professional population, and significant infrastructure investment make University City one of Charlotte's best value opportunities for retail and office.</p>
+      <h3>4. NoDa</h3>
+      <p>The arts and entertainment district has evolved into a serious commercial submarket. Light rail access and continued gentrification support strong retail and mixed-use demand. Cap rates here have compressed significantly over the past three years.</p>
+      <h3>5. Ballantyne</h3>
+      <p>Charlotte's premiere suburban office submarket. Fortune 500 tenant presence, affluent surrounding demographics, and high-quality office product make Ballantyne the top choice for suburban office investors seeking stability and strong tenants.</p>` }
+  };
+
+  function openArticle(id) {
+    const a = ARTICLES[id];
+    if (!a) return;
+    document.getElementById('artTag').textContent = a.tag;
+    document.getElementById('artTitle').textContent = a.title;
+    document.getElementById('artDate').textContent = a.date + ' · Waleed Nafisah Real Estate';
+    document.getElementById('artBody').innerHTML = a.body;
+    document.getElementById('modalA').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeArticle() {
+    document.getElementById('modalA').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  document.getElementById('modalA').addEventListener('click', function(e){ if(e.target===this) closeArticle(); });
+  document.addEventListener('keydown', e=>{ if(e.key==='Escape') closeArticle(); });
+</script>
+</body></html>

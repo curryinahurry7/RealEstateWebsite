@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Property Detail | Waleed Nafisah Real Estate</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../css/style.css"/>
+  <style>
+    .prop-hero{height:480px;background:linear-gradient(160deg,var(--navy-mid),var(--navy));display:flex;align-items:center;justify-content:center;flex-direction:column;gap:16px;position:relative;margin-top:72px}
+    .prop-hero-label{font-size:12px;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.35);font-weight:600}
+    .prop-photo-nav{position:absolute;bottom:20px;right:20px;display:flex;gap:8px}
+    .pnav-btn{padding:8px 16px;background:rgba(0,0,0,.5);color:#fff;font-size:12px;border:1px solid rgba(255,255,255,.2);border-radius:2px;cursor:pointer;transition:var(--transition)}
+    .pnav-btn:hover{background:var(--gold);color:var(--navy);border-color:var(--gold)}
+    .prop-main{display:grid;grid-template-columns:1fr 360px;gap:40px;max-width:1280px;margin:0 auto;padding:48px 5%}
+    .prop-price-row{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:20px;flex-wrap:wrap;gap:12px}
+    .prop-price{font-family:'Playfair Display',serif;font-size:42px;font-weight:700;color:var(--gold)}
+    .prop-status{padding:6px 14px;background:rgba(34,139,34,.1);color:#228B22;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border-radius:2px;border:1px solid rgba(34,139,34,.2);align-self:center}
+    .prop-address{font-size:18px;color:var(--navy);font-weight:500;margin-bottom:24px}
+    .prop-stats{display:flex;gap:0;border:1px solid var(--gray-light);border-radius:4px;overflow:hidden;margin-bottom:32px;flex-wrap:wrap}
+    .pstat{flex:1;min-width:120px;padding:16px 18px;text-align:center;border-right:1px solid var(--gray-light)}
+    .pstat:last-child{border-right:none}
+    .pstat-val{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:var(--navy);margin-bottom:4px}
+    .pstat-lbl{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--gray-mid);font-weight:500}
+    .prop-section{margin-bottom:32px}
+    .prop-section h3{font-family:'Playfair Display',serif;font-size:20px;color:var(--navy);margin-bottom:16px;padding-bottom:10px;border-bottom:1px solid var(--gray-light)}
+    .prop-desc{font-size:15px;line-height:1.85;color:var(--gray-text)}
+    .details-grid{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--gray-light);border-radius:4px;overflow:hidden}
+    .detail-row{display:contents}
+    .detail-label{padding:12px 16px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gray-mid);background:var(--off-white);border-bottom:1px solid var(--gray-light)}
+    .detail-value{padding:12px 16px;font-size:14px;color:var(--navy);font-weight:500;border-bottom:1px solid var(--gray-light);border-left:1px solid var(--gray-light)}
+    .features-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .feat-item{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--gray-text)}
+    .feat-item::before{content:'✓';color:var(--gold);font-weight:700;font-size:13px;flex-shrink:0}
+    .map-placeholder{height:280px;background:linear-gradient(160deg,var(--navy-mid),var(--navy));border-radius:4px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;color:rgba(255,255,255,.3);font-size:12px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:32px}
+    /* SIDEBAR */
+    .prop-sidebar{display:flex;flex-direction:column;gap:20px;position:sticky;top:90px;align-self:start}
+    .agent-card{background:var(--navy);padding:24px;border-radius:4px}
+    .ac-top{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+    .ac-avatar{width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.1);border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:18px;color:var(--gold);flex-shrink:0}
+    .ac-name{font-family:'Playfair Display',serif;font-size:16px;font-weight:700;color:#fff;margin-bottom:2px}
+    .ac-title{font-size:11px;color:rgba(255,255,255,.5);letter-spacing:.06em;text-transform:uppercase}
+    .ac-contact{display:flex;flex-direction:column;gap:10px;margin-bottom:16px}
+    .ac-item{display:flex;align-items:center;gap:8px;font-size:13px;color:rgba(255,255,255,.75)}
+    .ac-item a{color:rgba(255,255,255,.75);transition:var(--transition)}
+    .ac-item a:hover{color:var(--gold)}
+    .share-box{background:#fff;border:1px solid var(--gray-light);border-radius:4px;padding:20px}
+    .share-box h4{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--navy);margin-bottom:12px}
+    .share-btns{display:flex;gap:10px;flex-wrap:wrap}
+    .share-btn{padding:8px 16px;font-size:12px;font-weight:600;border-radius:2px;cursor:pointer;border:1px solid var(--gray-light);background:#fff;color:var(--navy);transition:var(--transition)}
+    .share-btn:hover{background:var(--navy);color:#fff;border-color:var(--navy)}
+    .calc-box{background:var(--off-white);border:1px solid var(--gray-light);border-radius:4px;padding:20px}
+    .calc-box h4{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--navy);margin-bottom:16px}
+    .calc-row{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+    .calc-row label{font-size:11px;font-weight:600;color:var(--gray-text);letter-spacing:.06em;text-transform:uppercase}
+    .calc-row input{padding:9px 12px;border:1px solid var(--gray-light);border-radius:2px;font-family:'DM Sans',sans-serif;font-size:13px;outline:none;width:100%;transition:var(--transition)}
+    .calc-row input:focus{border-color:var(--navy)}
+    .calc-result{background:var(--navy);color:#fff;padding:12px 16px;border-radius:2px;text-align:center;font-family:'Playfair Display',serif;font-size:18px;margin-top:8px}
+    .calc-result span{display:block;font-family:'DM Sans',sans-serif;font-size:11px;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px}
+    .similar-section{padding:64px 5%;background:var(--off-white);max-width:none}
+    .similar-section .section-inner{max-width:1280px;margin:0 auto}
+    .similar-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+    @media(max-width:1024px){.prop-main{grid-template-columns:1fr}.prop-sidebar{position:static}.similar-grid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:768px){.prop-stats{flex-direction:column}.pstat{border-right:none;border-bottom:1px solid var(--gray-light)}.details-grid{grid-template-columns:1fr}.detail-value{border-left:none}.features-grid{grid-template-columns:1fr}.similar-grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+<div id="propContent"></div>
+
+<script src="../js/listings-data.js"></script><script src="../js/shared.js"></script>
+<script>
+  renderNavbar('listings'); initReveal();
+
+  const params = new URLSearchParams(window.location.search);
+  const id = params.get('id');
+  const listing = id ? getListingById(id) : null;
+
+  if (!listing) {
+    document.getElementById('propContent').innerHTML = `
+      <div style="padding:140px 5%;text-align:center">
+        <h2 style="font-family:'Playfair Display',serif;font-size:32px;color:var(--navy);margin-bottom:16px">Property Not Found</h2>
+        <p style="color:var(--gray-text);margin-bottom:24px">This listing may have been removed or the link is incorrect.</p>
+        <a href="listings.html" class="btn btn-gold">Back to Listings</a>
+      </div>`;
+    renderFooter(); return;
+  }
+
+  document.title = `${listing.address} | Waleed Nafisah Real Estate`;
+
+  const stats = [];
+  if (listing.sqft) stats.push({ val: listing.sqft.toLocaleString() + ' sqft', lbl: 'Square Footage' });
+  if (listing.units) stats.push({ val: listing.units + ' Units', lbl: 'Residential Units' });
+  if (listing.lotSize) stats.push({ val: listing.lotSize, lbl: 'Lot Size' });
+  if (listing.clearHeight) stats.push({ val: listing.clearHeight, lbl: 'Clear Height' });
+  if (listing.capRate) stats.push({ val: listing.capRate, lbl: 'CAP Rate' });
+  stats.push({ val: listing.type, lbl: 'Property Type' });
+
+  const details = [
+    ['Property Type', listing.type],
+    ['MLS #', listing.mls],
+    ['Zoning', listing.zoning],
+    ['Date Listed', listing.dateListed],
+    listing.sqft ? ['Square Footage', listing.sqft.toLocaleString() + ' sqft'] : ['Lot Size', listing.lotSize],
+    listing.yearBuilt ? ['Year Built', listing.yearBuilt] : ['Status', listing.status],
+    ['Neighborhood', listing.neighborhood],
+    listing.capRate ? ['CAP Rate', listing.capRate] : ['Listing Status', 'Active'],
+  ];
+
+  const similar = LISTINGS.filter(l => l.id !== listing.id && (l.type === listing.type || l.neighborhood === listing.neighborhood)).slice(0, 3);
+
+  document.getElementById('propContent').innerHTML = `
+    <div class="prop-hero">
+      <svg width="72" height="72" fill="none" viewBox="0 0 72 72" opacity="0.2"><rect x="12" y="24" width="48" height="38" rx="2" stroke="white" stroke-width="1.5"/><path d="M36 12L12 24h48L36 12z" stroke="white" stroke-width="1.5"/><rect x="27" y="42" width="18" height="20" stroke="white" stroke-width="1.5"/></svg>
+      <span class="prop-hero-label">Property Photo Gallery — ${listing.photos} Photos</span>
+      <div class="prop-photo-nav">
+        <button class="pnav-btn" onclick="showToast('Photo gallery coming soon. Contact Waleed to arrange a showing.')">◀ Prev</button>
+        <button class="pnav-btn" onclick="showToast('Photo gallery coming soon. Contact Waleed to arrange a showing.')">Next ▶</button>
+      </div>
+    </div>
+
+    <div class="prop-main">
+      <div class="prop-left">
+        <div class="breadcrumb" style="margin-bottom:20px"><a href="../index.html">Home</a><span>/</span><a href="listings.html">Listings</a><span>/</span>${listing.address}</div>
+        <div class="prop-price-row">
+          <div class="prop-price">${listing.priceFormatted}</div>
+          <div class="prop-status">● Active Listing</div>
+        </div>
+        <div class="prop-address">📍 ${listing.fullAddress}</div>
+        <div class="prop-stats">
+          ${stats.map(s=>`<div class="pstat"><div class="pstat-val">${s.val}</div><div class="pstat-lbl">${s.lbl}</div></div>`).join('')}
+        </div>
+
+        <div class="prop-section">
+          <h3>Property Description</h3>
+          <p class="prop-desc">${listing.fullDesc}</p>
+        </div>
+
+        <div class="prop-section">
+          <h3>Property Details</h3>
+          <div class="details-grid">
+            ${details.map(([l,v])=>`<div class="detail-label">${l}</div><div class="detail-value">${v}</div>`).join('')}
+          </div>
+        </div>
+
+        <div class="prop-section">
+          <h3>Features & Amenities</h3>
+          <div class="features-grid">
+            ${listing.features.map(f=>`<div class="feat-item">${f}</div>`).join('')}
+          </div>
+        </div>
+
+        <div class="prop-section">
+          <h3>Location Map</h3>
+          <div class="map-placeholder">
+            <svg width="40" height="40" fill="none" viewBox="0 0 40 40"><circle cx="20" cy="17" r="8" stroke="white" stroke-width="1.5"/><circle cx="20" cy="17" r="3" fill="white" opacity="0.5"/><path d="M20 25c0 0-10 8-10 14h20c0-6-10-14-10-14z" stroke="white" stroke-width="1.5"/></svg>
+            <span>${listing.fullAddress}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="prop-sidebar">
+        <div class="agent-card">
+          <div class="ac-top">
+            <div class="ac-avatar">WN</div>
+            <div><div class="ac-name">Waleed Nafisah</div><div class="ac-title">Provisional Broker | ERA Live Moore</div></div>
+          </div>
+          <div class="ac-contact">
+            <div class="ac-item">📞 <a href="tel:7047131563">704-713-1563</a></div>
+            <div class="ac-item">📧 <a href="mailto:nafisahwaleed@yahoo.com">nafisahwaleed@yahoo.com</a></div>
+            <div class="ac-item">🏢 ERA Live Moore | Charlotte, NC</div>
+          </div>
+          <a href="contact.html?property=${encodeURIComponent(listing.address)}" class="btn btn-gold" style="width:100%;justify-content:center;margin-bottom:10px">Schedule a Showing</a>
+          <a href="contact.html" class="btn btn-outline-white" style="width:100%;justify-content:center;font-size:12px;padding:10px">Ask a Question</a>
+        </div>
+
+        <div class="calc-box">
+          <h4>Investment Calculator</h4>
+          <div class="calc-row"><label>Purchase Price ($)</label><input type="number" id="calcPrice" value="${listing.price}" oninput="calcROI()"/></div>
+          <div class="calc-row"><label>Annual Net Income ($)</label><input type="number" id="calcIncome" value="${Math.round(listing.price * 0.062)}" oninput="calcROI()"/></div>
+          <div class="calc-row"><label>Down Payment (%)</label><input type="number" id="calcDown" value="25" min="0" max="100" oninput="calcROI()"/></div>
+          <div class="calc-result"><span>Estimated CAP Rate</span><span id="calcCapRate">6.2%</span></div>
+          <p style="font-size:11px;color:var(--gray-mid);margin-top:8px;line-height:1.5">*Estimate only. Consult a financial advisor for investment decisions.</p>
+        </div>
+
+        <div class="share-box">
+          <h4>Share This Property</h4>
+          <div class="share-btns">
+            <button class="share-btn" onclick="shareLinkedIn()">LinkedIn</button>
+            <button class="share-btn" onclick="copyLink()">Copy Link</button>
+            <button class="share-btn" onclick="shareEmail()">Email</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="similar-section">
+      <div class="section-inner">
+        <div class="section-header reveal">
+          <span class="section-label">More Listings</span>
+          <h2 class="section-title">Similar Properties</h2>
+        </div>
+        <div class="similar-grid">${similar.length ? similar.map(l=>renderListingCard(l)).join('') : '<p style="color:var(--gray-text)">Check back soon for more listings.</p>'}</div>
+        <div style="margin-top:32px;text-align:center"><a href="listings.html" class="btn btn-outline-navy">View All Listings</a></div>
+      </div>
+    </div>`;
+
+  renderFooter(); initReveal();
+
+  function calcROI() {
+    const price = +document.getElementById('calcPrice').value || 1;
+    const income = +document.getElementById('calcIncome').value || 0;
+    const cap = ((income / price) * 100).toFixed(1);
+    document.getElementById('calcCapRate').textContent = cap + '%';
+  }
+  function copyLink() { navigator.clipboard.writeText(window.location.href).then(()=>showToast('✅ Link copied to clipboard!')); }
+  function shareLinkedIn() { window.open(`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(window.location.href)}`,'_blank'); }
+  function shareEmail() { window.location.href=`mailto:?subject=Property: ${listing.address}&body=Check out this property: ${window.location.href}`; }
+</script>
+</body></html>

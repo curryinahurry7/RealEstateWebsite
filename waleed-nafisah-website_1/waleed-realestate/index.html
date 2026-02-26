@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Waleed Nafisah Real Estate | Charlotte, NC Commercial Properties</title>
+  <meta name="description" content="Charlotte's commercial real estate expert. Browse listings, get a free consultation, backed by 30+ years of family expertise."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/style.css"/>
+  <style>
+    #hero{position:relative;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;padding:0 5%}
+    .hero-bg{position:absolute;inset:0;background:linear-gradient(135deg,#0A1F44 0%,#122857 40%,#1a3a6e 70%,#0e2a55 100%);z-index:0}
+    .hero-pattern{position:absolute;inset:0;background:radial-gradient(circle at 20% 80%,rgba(201,168,76,.08) 0%,transparent 50%),radial-gradient(circle at 80% 20%,rgba(201,168,76,.06) 0%,transparent 50%);z-index:1}
+    .hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(201,168,76,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(201,168,76,.04) 1px,transparent 1px);background-size:60px 60px;z-index:1}
+    .hero-content{position:relative;z-index:2;text-align:center;max-width:860px;padding-top:80px}
+    .hero-eyebrow{display:inline-flex;align-items:center;gap:10px;background:rgba(201,168,76,.12);border:1px solid rgba(201,168,76,.3);border-radius:100px;padding:8px 20px;margin-bottom:28px;font-size:12px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:#e2c270}
+    .hero-eyebrow::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--gold)}
+    .hero-title{font-family:'Playfair Display',serif;font-size:clamp(38px,6vw,68px);font-weight:700;color:#fff;line-height:1.1;margin-bottom:20px;letter-spacing:-.02em}
+    .hero-title em{font-style:italic;color:var(--gold)}
+    .hero-subtitle{font-size:clamp(15px,2vw,18px);color:rgba(255,255,255,.72);max-width:560px;margin:0 auto 40px;font-weight:300;line-height:1.7}
+    .hero-btns{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-bottom:36px}
+    .search-wrap{width:100%;max-width:620px;margin:0 auto}
+    .search-tabs{display:flex;gap:4px;margin-bottom:10px}
+    .stab{padding:8px 18px;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.5);border-radius:2px;cursor:pointer;transition:var(--transition);border:none;background:transparent}
+    .stab.active,.stab:hover{color:var(--navy);background:#fff}
+    .search-bar{background:rgba(255,255,255,.07);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.15);border-radius:4px;padding:6px;display:flex;align-items:center;margin-bottom:14px}
+    .search-input{flex:1;background:transparent;border:none;outline:none;font-family:'DM Sans',sans-serif;font-size:14px;color:#fff;padding:12px 16px}
+    .search-input::placeholder{color:rgba(255,255,255,.4)}
+    .search-btn{padding:12px 24px;background:var(--gold);color:var(--navy);font-weight:600;font-size:13px;letter-spacing:.04em;text-transform:uppercase;border:none;cursor:pointer;border-radius:2px;transition:var(--transition);white-space:nowrap}
+    .search-btn:hover{background:var(--gold-light)}
+    .chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+    .chip{padding:7px 16px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.2);border-radius:100px;font-size:12px;color:rgba(255,255,255,.7);cursor:pointer;transition:var(--transition);font-weight:500}
+    .chip:hover,.chip.active{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+    .hero-scroll{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);z-index:2;display:flex;flex-direction:column;align-items:center;gap:8px;color:rgba(255,255,255,.4);font-size:11px;letter-spacing:.15em;text-transform:uppercase}
+    .scroll-line{width:1px;height:40px;background:linear-gradient(to bottom,rgba(255,255,255,.4),transparent);animation:sd 2s ease-in-out infinite}
+    @keyframes sd{0%,100%{transform:scaleY(1);opacity:1}50%{transform:scaleY(.6);opacity:.5}}
+    #listings{background:var(--off-white)}
+    .listings-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+    .toolbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:32px;flex-wrap:wrap}
+    .toolbar select{padding:10px 16px;border:1px solid var(--gray-light);border-radius:2px;background:#fff;font-family:'DM Sans',sans-serif;font-size:13px;color:var(--charcoal);cursor:pointer;outline:none;transition:var(--transition)}
+    .toolbar select:hover{border-color:var(--navy)}
+    .tfilters{display:flex;gap:10px;flex-wrap:wrap}
+    .load-more{text-align:center;margin-top:48px}
+    #neighborhoods{background:#fff}
+    .nb-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+    .nb-card{height:200px;background:linear-gradient(160deg,var(--navy-mid),var(--navy));border-radius:4px;overflow:hidden;position:relative;cursor:pointer;transition:var(--transition);display:block}
+    .nb-card:hover{transform:scale(1.02)}
+    .nb-card:hover .nb-ov{opacity:1}
+    .nb-ov{position:absolute;inset:0;background:linear-gradient(to top,rgba(10,31,68,.9) 0%,rgba(10,31,68,.2) 60%,transparent 100%);opacity:.8;transition:var(--transition)}
+    .nb-pat{position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(201,168,76,.08) 0%,transparent 70%)}
+    .nb-con{position:absolute;bottom:0;left:0;right:0;padding:18px}
+    .nb-name{font-family:'Playfair Display',serif;font-size:18px;font-weight:700;color:#fff;margin-bottom:4px}
+    .nb-link{font-size:11px;color:var(--gold);font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+    #insights{background:var(--off-white)}
+    .ig-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+    .ig-card{background:#fff;border-radius:4px;overflow:hidden;box-shadow:var(--shadow-card);transition:var(--transition);display:block}
+    .ig-card:hover{transform:translateY(-4px);box-shadow:0 10px 30px rgba(10,31,68,.12)}
+    .ig-img{height:160px;background:linear-gradient(160deg,var(--navy-mid),var(--navy));display:flex;align-items:center;justify-content:center;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.25);font-weight:600}
+    .ig-body{padding:20px 22px 24px}
+    .ig-tag{display:inline-block;padding:4px 10px;background:rgba(201,168,76,.1);color:var(--gold-dim);font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;border-radius:100px;margin-bottom:10px;border:1px solid rgba(201,168,76,.2)}
+    .ig-title{font-family:'Playfair Display',serif;font-size:17px;font-weight:700;color:var(--navy);line-height:1.3;margin-bottom:8px}
+    .ig-ex{font-size:13px;color:var(--gray-text);line-height:1.6;margin-bottom:14px}
+    .ig-ft{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--gray-mid)}
+    .ig-lnk{color:var(--navy);font-weight:600;transition:var(--transition)}
+    .ig-lnk:hover{color:var(--gold)}
+    #buyers{background:#fff}
+    #sellers{background:var(--navy)}
+    #about-strip{background:var(--off-white)}
+    .as-inner{display:grid;grid-template-columns:320px 1fr;gap:64px;align-items:center}
+    .as-img{height:380px;background:linear-gradient(160deg,var(--navy-light),var(--navy));border-radius:4px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;position:relative}
+    .as-initials{font-family:'Playfair Display',serif;font-size:64px;font-weight:700;color:rgba(255,255,255,.12)}
+    .as-badge{position:absolute;top:-14px;left:-14px;background:var(--gold);color:var(--navy);padding:8px 14px;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+    .fam-callout{background:#fff;border-left:3px solid var(--gold);padding:14px 18px;margin-bottom:20px}
+    .fam-callout p{font-size:14px;color:var(--navy);font-style:italic;line-height:1.6}
+    .fam-callout strong{font-style:normal;color:var(--gold-dim)}
+    .creds{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}
+    .cred{padding:8px 14px;border:1px solid var(--gray-light);border-radius:2px;font-size:12px;font-weight:600;color:var(--navy);display:flex;align-items:center;gap:6px}
+    .cred .dot{width:6px;height:6px;border-radius:50%;background:var(--gold)}
+    .cta-band{background:var(--navy);padding:64px 5%;text-align:center}
+    .cta-band h2{font-family:'Playfair Display',serif;font-size:clamp(24px,3.5vw,40px);color:#fff;margin-bottom:14px}
+    .cta-band p{color:rgba(255,255,255,.6);font-size:16px;margin-bottom:28px}
+    .cta-btns{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+    @media(max-width:1024px){.listings-grid{grid-template-columns:repeat(2,1fr)}.nb-grid{grid-template-columns:repeat(2,1fr)}.ig-grid{grid-template-columns:1fr}.as-inner{grid-template-columns:1fr}}
+    @media(max-width:768px){.listings-grid{grid-template-columns:1fr}}
+    @media(max-width:480px){.nb-grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+<section id="hero">
+  <div class="hero-bg"></div><div class="hero-pattern"></div><div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Charlotte's Commercial Real Estate Expert</div>
+    <h1 class="hero-title">Your <em>Trusted Partner</em><br/>in Charlotte CRE</h1>
+    <p class="hero-subtitle">Connecting buyers, sellers, and investors to the best commercial opportunities across Charlotte, NC — backed by 30+ years of family expertise.</p>
+    <div class="hero-btns">
+      <a href="pages/listings.html" class="btn btn-gold">Browse Listings</a>
+      <a href="pages/contact.html" class="btn btn-outline-white">Free Consultation</a>
+    </div>
+    <div class="search-wrap">
+      <div class="search-tabs">
+        <button class="stab active" onclick="setTab(this)">Buy</button>
+        <button class="stab" onclick="setTab(this)">Sell</button>
+        <button class="stab" onclick="setTab(this)">Lease</button>
+      </div>
+      <div class="search-bar">
+        <input class="search-input" id="heroSearch" type="text" placeholder="Enter address, ZIP code, or neighborhood…"/>
+        <button class="search-btn" onclick="doSearch()">Search</button>
+      </div>
+      <div class="chips">
+        <span class="chip active" onclick="toggleChip(this)">Office</span>
+        <span class="chip" onclick="toggleChip(this)">Retail</span>
+        <span class="chip" onclick="toggleChip(this)">Industrial</span>
+        <span class="chip" onclick="toggleChip(this)">Land</span>
+        <span class="chip" onclick="toggleChip(this)">Multi-Family</span>
+        <span class="chip" onclick="toggleChip(this)">Mixed Use</span>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll"><div class="scroll-line"></div><span>Scroll</span></div>
+</section>
+
+<section class="stats-bar"><div class="stats-inner reveal">
+  <div class="stat-item"><div class="stat-number">30+</div><div class="stat-label">Years Family Experience</div></div>
+  <div class="stat-item"><div class="stat-number">NAR</div><div class="stat-label">Association Member</div></div>
+  <div class="stat-item"><div class="stat-number">CLT</div><div class="stat-label">Charlotte Specialist</div></div>
+  <div class="stat-item"><div class="stat-number">⭐ 5.0</div><div class="stat-label">Client Rating</div></div>
+</div></section>
+
+<section id="listings" class="section"><div class="section-inner">
+  <div class="section-header reveal">
+    <span class="section-label">Available Properties</span>
+    <h2 class="section-title">Current Listings</h2>
+    <p class="section-subtitle">Available commercial properties across Charlotte and the surrounding metro area.</p>
+  </div>
+  <div class="toolbar reveal">
+    <div class="tfilters">
+      <select id="typeFilter" onchange="filterCards()"><option value="all">All Types</option><option>Office</option><option>Retail</option><option>Industrial</option><option>Land</option><option>Multi-Family</option><option>Mixed Use</option></select>
+      <select id="sortFilter" onchange="sortCards()"><option value="">Sort By</option><option value="price-asc">Price: Low → High</option><option value="price-desc">Price: High → Low</option></select>
+    </div>
+    <span id="countLabel" style="font-size:13px;color:var(--gray-mid);">Showing 6 properties</span>
+  </div>
+  <div class="listings-grid" id="listingsGrid"></div>
+  <div class="load-more reveal"><a href="pages/listings.html" class="btn btn-outline-navy">View All Listings</a></div>
+</div></section>
+
+<section id="buyers" class="section"><div class="section-inner"><div class="split-section">
+  <div class="reveal-left"><div class="guide-img"><div class="guide-img-inner"><svg width="80" height="80" fill="none" viewBox="0 0 80 80" opacity="0.2"><circle cx="40" cy="40" r="36" stroke="white" stroke-width="1.5"/><path d="M28 44s3 8 12 8 12-8 12-8" stroke="white" stroke-width="1.5" stroke-linecap="round"/><circle cx="30" cy="34" r="3" fill="white"/><circle cx="50" cy="34" r="3" fill="white"/></svg><span class="guide-img-label">Buyer / Investor Photo</span></div></div></div>
+  <div class="reveal-right">
+    <span class="section-label">For Buyers & Investors</span>
+    <h2 class="section-title">Ready to Invest? We'll Guide You Every Step.</h2>
+    <p class="section-subtitle" style="margin-bottom:28px;">From initial search to closing day, we navigate Charlotte's commercial market backed by 30+ years of family expertise.</p>
+    <div class="steps-list">
+      <div class="step-item"><div class="step-number">1</div><div class="step-content"><h4>Define Your Investment Goals</h4><p>We build a custom acquisition strategy around your target return, timeline, and property type.</p></div></div>
+      <div class="step-item"><div class="step-number">2</div><div class="step-content"><h4>Identify the Right Property</h4><p>Access active listings, off-market deals, and pocket listings across all Charlotte submarkets.</p></div></div>
+      <div class="step-item"><div class="step-number">3</div><div class="step-content"><h4>Negotiate & Due Diligence</h4><p>We negotiate aggressively and guide you through inspections, financials, and title review.</p></div></div>
+      <div class="step-item"><div class="step-number">4</div><div class="step-content"><h4>Close with Confidence</h4><p>Seamless closing coordination with attorneys, lenders, and all parties.</p></div></div>
+    </div>
+    <div style="margin-top:28px;"><a href="pages/buy.html" class="btn btn-gold">Learn More About Buying</a></div>
+  </div>
+</div></div></section>
+
+<section id="sellers" class="section"><div class="section-inner"><div class="split-section">
+  <div class="reveal-left">
+    <span class="section-label" style="color:var(--gold)">For Sellers</span>
+    <h2 class="section-title" style="color:#fff">Ready to Sell? Let's Maximize Your Return.</h2>
+    <p style="font-size:15px;color:rgba(255,255,255,.6);margin-bottom:28px;max-width:480px;line-height:1.7;">Strategic pricing, professional marketing, and qualified buyer outreach to get you the best outcome.</p>
+    <div class="steps-list">
+      <div class="step-item"><div class="step-number">1</div><div class="step-content"><h4 style="color:#fff">Free Property Valuation</h4><p style="color:rgba(255,255,255,.6)">Comprehensive market analysis of your property's value in today's Charlotte CRE market.</p></div></div>
+      <div class="step-item"><div class="step-number">2</div><div class="step-content"><h4 style="color:#fff">Strategic Pricing & Marketing</h4><p style="color:rgba(255,255,255,.6)">Professional photography, digital marketing, LoopNet/CoStar exposure, and direct buyer outreach.</p></div></div>
+      <div class="step-item"><div class="step-number">3</div><div class="step-content"><h4 style="color:#fff">Showings & Qualified Offers</h4><p style="color:rgba(255,255,255,.6)">We vet every buyer and present only serious, financially qualified offers to you.</p></div></div>
+      <div class="step-item"><div class="step-number">4</div><div class="step-content"><h4 style="color:#fff">Close & Move Forward</h4><p style="color:rgba(255,255,255,.6)">Expert contract management and hands-on support through every step to closing.</p></div></div>
+    </div>
+    <div style="margin-top:28px;"><a href="pages/sell.html" class="btn btn-gold">Learn More About Selling</a></div>
+  </div>
+  <div class="reveal-right"><div class="guide-img"><div class="guide-img-inner"><svg width="80" height="80" fill="none" viewBox="0 0 80 80" opacity="0.2"><rect x="16" y="20" width="48" height="40" rx="2" stroke="white" stroke-width="1.5"/><path d="M28 40h24M28 32h24M28 48h14" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg><span class="guide-img-label">Seller Photo</span></div></div></div>
+</div></div></section>
+
+<section id="neighborhoods" class="section"><div class="section-inner">
+  <div class="section-header center reveal">
+    <span class="section-label">Coverage Areas</span>
+    <h2 class="section-title">Charlotte Markets We Serve</h2>
+    <p class="section-subtitle">Deep local knowledge across every major Charlotte commercial submarket.</p>
+  </div>
+  <div class="nb-grid" id="nbGrid"></div>
+</div></section>
+
+<section id="insights" class="section"><div class="section-inner">
+  <div class="section-header reveal">
+    <span class="section-label">Market Intelligence</span>
+    <h2 class="section-title">Stay Ahead of the Market</h2>
+    <p class="section-subtitle">Charlotte commercial real estate news, trends, and investment insights.</p>
+  </div>
+  <div class="ig-grid">
+    <a href="pages/insights.html" class="ig-card reveal"><div class="ig-img">Article Image</div><div class="ig-body"><div class="ig-tag">Market Update</div><div class="ig-title">Charlotte CRE Market Outlook — 2025</div><p class="ig-ex">An in-depth look at vacancy rates, absorption trends, and where opportunities are emerging across Charlotte's major submarkets.</p><div class="ig-ft"><span>Jan 15, 2025</span><span class="ig-lnk">Read More →</span></div></div></a>
+    <a href="pages/insights.html" class="ig-card reveal"><div class="ig-img">Article Image</div><div class="ig-body"><div class="ig-tag">Investment Tips</div><div class="ig-title">5 Things to Know Before Buying Commercial Property</div><p class="ig-ex">From CAP rates to due diligence timelines — the essential knowledge every first-time commercial buyer needs.</p><div class="ig-ft"><span>Jan 8, 2025</span><span class="ig-lnk">Read More →</span></div></div></a>
+    <a href="pages/insights.html" class="ig-card reveal"><div class="ig-img">Article Image</div><div class="ig-body"><div class="ig-tag">Charlotte CRE</div><div class="ig-title">Why Charlotte Is One of the Southeast's Fastest Growing Commercial Markets</div><p class="ig-ex">Population growth, business relocations, and infrastructure investment are driving unprecedented commercial demand.</p><div class="ig-ft"><span>Dec 28, 2024</span><span class="ig-lnk">Read More →</span></div></div></a>
+  </div>
+</div></section>
+
+<section id="about-strip" class="section"><div class="section-inner"><div class="as-inner">
+  <div class="reveal-left">
+    <div class="as-img">
+      <div class="as-initials">WN</div>
+      <span style="font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.25);font-weight:600;">Professional Photo</span>
+      <div class="as-badge">ERA Live Moore</div>
+    </div>
+  </div>
+  <div class="reveal-right">
+    <span class="section-label">Meet Your Agent</span>
+    <h2 class="section-title">Waleed Nafisah</h2>
+    <p style="font-size:13px;color:var(--gold-dim);font-weight:600;letter-spacing:.05em;text-transform:uppercase;margin-bottom:16px;">Provisional Broker | Charlotte, NC</p>
+    <div class="fam-callout"><p><strong>Backed by 30+ Years of Family Expertise.</strong> Waleed operates under the direct mentorship of his father, Khalid Nafisah — a seasoned Charlotte real estate professional with over three decades of experience.</p></div>
+    <p style="font-size:15px;line-height:1.8;color:var(--gray-text);margin-bottom:20px;">A licensed provisional broker with ERA Live Moore, I specialize in commercial real estate across Charlotte and the surrounding metro. I bring fresh perspective combined with deep-rooted family expertise, an established client base, and a commitment to results-driven representation.</p>
+    <div class="creds">
+      <div class="cred"><span class="dot"></span>Licensed REALTOR®</div>
+      <div class="cred"><span class="dot"></span>ERA Live Moore</div>
+      <div class="cred"><span class="dot"></span>NAR Member</div>
+      <div class="cred"><span class="dot"></span>Charlotte CRE Specialist</div>
+    </div>
+    <a href="pages/about.html" class="btn btn-gold">Read Full Bio</a>
+  </div>
+</div></div></section>
+
+<div class="cta-band">
+  <h2>Ready to Make Your Move in Charlotte CRE?</h2>
+  <p>Whether buying, selling, or investing — let's talk about your goals.</p>
+  <div class="cta-btns">
+    <a href="pages/contact.html" class="btn btn-gold">Schedule a Free Consultation</a>
+    <a href="pages/listings.html" class="btn btn-outline-white">Browse All Listings</a>
+  </div>
+</div>
+
+<script src="js/listings-data.js"></script>
+<script src="js/shared.js"></script>
+<script>
+  renderNavbar('home'); renderFooter(); initReveal();
+  const grid=document.getElementById('listingsGrid');
+  LISTINGS.forEach(l=>grid.insertAdjacentHTML('beforeend',renderListingCard(l)));
+  initReveal();
+  const NEIGHBORHOODS=['Uptown','South End','Ballantyne','University City','NoDa','Steele Creek','Concord','Huntersville'];
+  const nbGrid=document.getElementById('nbGrid');
+  NEIGHBORHOODS.forEach(n=>{nbGrid.insertAdjacentHTML('beforeend',`<a href="pages/listings.html?neighborhood=${encodeURIComponent(n)}" class="nb-card reveal"><div class="nb-ov"></div><div class="nb-pat"></div><div class="nb-con"><div class="nb-name">${n}</div><div class="nb-link">Explore Properties →</div></div></a>`);});
+  initReveal();
+  function setTab(el){document.querySelectorAll('.stab').forEach(t=>t.classList.remove('active'));el.classList.add('active');}
+  function toggleChip(el){el.classList.toggle('active');}
+  function doSearch(){const v=document.getElementById('heroSearch').value.trim();window.location.href=v?`pages/listings.html?q=${encodeURIComponent(v)}`:'pages/listings.html';}
+  document.getElementById('heroSearch').addEventListener('keydown',e=>{if(e.key==='Enter')doSearch();});
+  function filterCards(){const t=document.getElementById('typeFilter').value;let c=0;document.querySelectorAll('#listingsGrid .listing-card').forEach(card=>{const s=t==='all'||card.dataset.type===t;card.style.display=s?'':'none';if(s)c++;});document.getElementById('countLabel').textContent=`Showing ${c} propert${c===1?'y':'ies'}`;}
+  function sortCards(){const v=document.getElementById('sortFilter').value;const g=document.getElementById('listingsGrid');const cards=Array.from(g.querySelectorAll('.listing-card'));if(v==='price-asc')cards.sort((a,b)=>+a.dataset.price-+b.dataset.price);else if(v==='price-desc')cards.sort((a,b)=>+b.dataset.price-+a.dataset.price);cards.forEach(c=>g.appendChild(c));}
+</script>
+</body></html>

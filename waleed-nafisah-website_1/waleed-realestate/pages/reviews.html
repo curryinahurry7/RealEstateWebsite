@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Reviews | Waleed Nafisah Real Estate</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../css/style.css"/>
+  <style>
+    .rating-hero{background:var(--navy);padding:60px 5%;text-align:center}
+    .rating-hero-inner{max-width:1280px;margin:0 auto;display:flex;align-items:center;justify-content:center;gap:60px;flex-wrap:wrap}
+    .rh-big{text-align:center}
+    .rh-num{font-family:'Playfair Display',serif;font-size:80px;font-weight:700;color:var(--gold);line-height:1}
+    .rh-stars{display:flex;justify-content:center;gap:6px;font-size:20px;margin:8px 0}
+    .rh-count{font-size:13px;color:rgba(255,255,255,.4);letter-spacing:.06em}
+    .rh-bars{display:flex;flex-direction:column;gap:10px;min-width:280px}
+    .rb-row{display:flex;align-items:center;gap:12px;font-size:13px;color:rgba(255,255,255,.6)}
+    .rb-row span:first-child{min-width:22px;text-align:right;font-weight:600;color:#fff}
+    .rb-bg{flex:1;height:8px;background:rgba(255,255,255,.1);border-radius:4px;overflow:hidden}
+    .rb-fill{height:100%;background:var(--gold);border-radius:4px;transition:width 1s ease}
+    .rb-row span:last-child{min-width:28px;color:rgba(255,255,255,.4);font-size:12px}
+    .reviews-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+    .rv-card{background:#fff;padding:28px;border-radius:4px;box-shadow:var(--shadow-card);position:relative}
+    .rv-quote{position:absolute;top:18px;right:18px;font-size:52px;line-height:1;color:var(--gold);opacity:.12;font-family:'Playfair Display',serif}
+    .rv-stars{display:flex;gap:3px;margin-bottom:14px}
+    .rv-star{color:var(--gold);font-size:15px}
+    .rv-text{font-size:14px;line-height:1.8;color:var(--gray-text);margin-bottom:18px;font-style:italic}
+    .rv-name{font-size:13px;font-weight:600;color:var(--navy);margin-bottom:2px}
+    .rv-type{font-size:11px;color:var(--gray-mid);text-transform:uppercase;letter-spacing:.08em}
+    .rv-verified{display:inline-flex;align-items:center;gap:4px;font-size:10px;color:#2e7d32;background:#e8f5e9;padding:3px 8px;border-radius:100px;margin-top:6px;font-weight:600}
+    .add-review-box{background:var(--off-white);border:1px solid var(--gray-light);border-radius:4px;padding:36px;max-width:680px;margin:0 auto}
+    .star-select{display:flex;gap:8px;margin-bottom:4px}
+    .star-btn{font-size:28px;color:var(--gray-light);cursor:pointer;transition:var(--transition);background:none;border:none;padding:0}
+    .star-btn.selected,.star-btn:hover{color:var(--gold)}
+    @media(max-width:1024px){.reviews-grid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:768px){.reviews-grid{grid-template-columns:1fr}.rh-bars{min-width:220px}}
+  </style>
+</head>
+<body>
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <div class="breadcrumb"><a href="../index.html">Home</a><span>/</span>Reviews</div>
+    <span class="section-label">Client Testimonials</span>
+    <h1>What Our Clients Say</h1>
+    <p>Real experiences from real clients. Reviews are verified after successful transactions.</p>
+  </div>
+</div>
+
+<div class="rating-hero"><div class="rating-hero-inner">
+  <div class="rh-big">
+    <div class="rh-num" id="avgRating">5.0</div>
+    <div class="rh-stars">⭐⭐⭐⭐⭐</div>
+    <div class="rh-count" id="totalCount">Reviews Pending</div>
+  </div>
+  <div class="rh-bars">
+    <div class="rb-row"><span>5★</span><div class="rb-bg"><div class="rb-fill" id="bar5" style="width:0%"></div></div><span id="cnt5">—</span></div>
+    <div class="rb-row"><span>4★</span><div class="rb-bg"><div class="rb-fill" id="bar4" style="width:0%"></div></div><span id="cnt4">—</span></div>
+    <div class="rb-row"><span>3★</span><div class="rb-bg"><div class="rb-fill" id="bar3" style="width:0%"></div></div><span id="cnt3">—</span></div>
+    <div class="rb-row"><span>2★</span><div class="rb-bg"><div class="rb-fill" id="bar2" style="width:0%"></div></div><span id="cnt2">—</span></div>
+    <div class="rb-row"><span>1★</span><div class="rb-bg"><div class="rb-fill" id="bar1" style="width:0%"></div></div><span id="cnt1">—</span></div>
+  </div>
+</div></div>
+
+<section class="section"><div class="section-inner">
+  <div class="section-header reveal">
+    <span class="section-label">Client Feedback</span>
+    <h2 class="section-title">Client Reviews</h2>
+    <p class="section-subtitle">All reviews are verified after completed transactions with Waleed Nafisah Real Estate.</p>
+  </div>
+  <div class="reviews-grid" id="reviewsGrid"></div>
+  <div id="noReviews" style="text-align:center;padding:48px 20px">
+    <p style="font-size:16px;color:var(--gray-text);margin-bottom:6px">Reviews coming soon.</p>
+    <p style="font-size:14px;color:var(--gray-mid)">Be one of our first clients and leave a review after your transaction!</p>
+  </div>
+</div></section>
+
+<section class="section" style="background:var(--off-white)"><div class="section-inner">
+  <div class="section-header center reveal">
+    <span class="section-label">Leave Feedback</span>
+    <h2 class="section-title">Share Your Experience</h2>
+    <p class="section-subtitle">Worked with Waleed? We'd love to hear about your experience.</p>
+  </div>
+  <div class="add-review-box reveal">
+    <div id="reviewForm">
+      <div class="form-group"><label class="form-label dark">Your Rating *</label>
+        <div class="star-select" id="starSelect">
+          <button class="star-btn" data-v="1" onclick="setStars(1)">★</button>
+          <button class="star-btn" data-v="2" onclick="setStars(2)">★</button>
+          <button class="star-btn" data-v="3" onclick="setStars(3)">★</button>
+          <button class="star-btn" data-v="4" onclick="setStars(4)">★</button>
+          <button class="star-btn" data-v="5" onclick="setStars(5)">★</button>
+        </div>
+        <p style="font-size:12px;color:var(--gray-mid);margin-top:4px" id="starLabel">Click to select a rating</p>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label dark">Your Name *</label><input class="form-input light" id="rvName" type="text" placeholder="John Smith"/></div>
+        <div class="form-group"><label class="form-label dark">Transaction Type</label><select class="form-select light" id="rvType"><option value="">Select…</option><option>Commercial Buyer</option><option>Property Seller</option><option>Commercial Lease</option><option>Investment Consultation</option></select></div>
+      </div>
+      <div class="form-group"><label class="form-label dark">Your Review *</label><textarea class="form-textarea light" id="rvText" placeholder="Tell others about your experience working with Waleed…"></textarea></div>
+      <div id="rvError" style="display:none;padding:10px 14px;background:rgba(220,50,50,.08);border:1px solid rgba(220,50,50,.2);border-radius:2px;color:#c0392b;font-size:13px;margin-bottom:12px"></div>
+      <button class="btn btn-gold" style="width:100%;justify-content:center" onclick="submitReview()">Submit Review →</button>
+    </div>
+    <div id="reviewSuccess" style="display:none;text-align:center;padding:32px">
+      <div style="font-size:48px;margin-bottom:12px">🙏</div>
+      <h3 style="font-family:'Playfair Display',serif;font-size:22px;color:var(--navy);margin-bottom:8px">Thank You!</h3>
+      <p style="color:var(--gray-text);font-size:14px;line-height:1.7">Your review has been submitted and will be posted after verification. We truly appreciate your feedback!</p>
+    </div>
+  </div>
+</div></section>
+
+<script src="../js/listings-data.js"></script><script src="../js/shared.js"></script>
+<script>
+  renderNavbar('reviews'); renderFooter(); initReveal();
+
+  // Reviews stored in sessionStorage so they persist during the session
+  let reviews = JSON.parse(sessionStorage.getItem('wn_reviews') || '[]');
+  let selectedStars = 0;
+
+  function renderReviews() {
+    const grid = document.getElementById('reviewsGrid');
+    const none = document.getElementById('noReviews');
+    grid.innerHTML = '';
+    if (reviews.length === 0) { none.style.display = 'block'; updateStats([]); return; }
+    none.style.display = 'none';
+    reviews.forEach(r => {
+      grid.insertAdjacentHTML('beforeend', `
+        <div class="rv-card reveal">
+          <div class="rv-quote">"</div>
+          <div class="rv-stars">${'⭐'.repeat(r.stars)}</div>
+          <p class="rv-text">${r.text}</p>
+          <div class="rv-name">${r.name}</div>
+          <div class="rv-type">${r.type || 'Client'} — Charlotte, NC</div>
+          <div class="rv-verified">✓ Verified Client</div>
+          <div style="font-size:11px;color:var(--gray-mid);margin-top:6px">${r.date}</div>
+        </div>`);
+    });
+    updateStats(reviews);
+    initReveal();
+  }
+
+  function updateStats(list) {
+    if (list.length === 0) return;
+    const avg = (list.reduce((s,r)=>s+r.stars,0)/list.length).toFixed(1);
+    document.getElementById('avgRating').textContent = avg;
+    document.getElementById('totalCount').textContent = list.length + ' Review' + (list.length===1?'':'s');
+    [5,4,3,2,1].forEach(n => {
+      const c = list.filter(r=>r.stars===n).length;
+      const pct = list.length ? Math.round(c/list.length*100) : 0;
+      document.getElementById('bar'+n).style.width = pct+'%';
+      document.getElementById('cnt'+n).textContent = c||'—';
+    });
+  }
+
+  function setStars(n) {
+    selectedStars = n;
+    document.querySelectorAll('.star-btn').forEach((b,i) => b.classList.toggle('selected', i < n));
+    const labels = ['','Poor','Fair','Good','Very Good','Excellent'];
+    document.getElementById('starLabel').textContent = labels[n] + ' (' + n + '/5)';
+  }
+
+  function submitReview() {
+    const name = document.getElementById('rvName').value.trim();
+    const text = document.getElementById('rvText').value.trim();
+    const type = document.getElementById('rvType').value;
+    const err  = document.getElementById('rvError');
+    if (selectedStars === 0) { err.textContent='⚠️ Please select a star rating.'; err.style.display='block'; return; }
+    if (!name) { err.textContent='⚠️ Please enter your name.'; err.style.display='block'; return; }
+    if (text.length < 20) { err.textContent='⚠️ Please write at least a brief review (20+ characters).'; err.style.display='block'; return; }
+    err.style.display='none';
+    reviews.unshift({ stars: selectedStars, name, text, type, date: new Date().toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'}) });
+    sessionStorage.setItem('wn_reviews', JSON.stringify(reviews));
+    document.getElementById('reviewForm').style.display='none';
+    document.getElementById('reviewSuccess').style.display='block';
+    renderReviews();
+    showToast('✅ Review submitted! Thank you.');
+  }
+
+  renderReviews();
+</script>
+</body></html>

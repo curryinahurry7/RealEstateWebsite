@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Listings | Waleed Nafisah Real Estate</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../css/style.css"/>
+  <style>
+    .filter-panel{background:#fff;border:1px solid var(--gray-light);border-radius:4px;padding:24px;margin-bottom:32px;display:grid;grid-template-columns:repeat(4,1fr) auto;gap:16px;align-items:end}
+    .fp-group label{display:block;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gray-text);margin-bottom:6px}
+    .fp-group select,.fp-group input{width:100%;padding:10px 14px;border:1px solid var(--gray-light);border-radius:2px;font-family:'DM Sans',sans-serif;font-size:13px;color:var(--charcoal);outline:none;background:#fff;transition:var(--transition)}
+    .fp-group select:focus,.fp-group input:focus{border-color:var(--navy)}
+    .listings-main{display:grid;grid-template-columns:1fr;gap:28px}
+    .listings-grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+    .results-bar{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;flex-wrap:wrap;gap:12px}
+    .results-count{font-size:14px;color:var(--gray-text)}
+    .results-count strong{color:var(--navy)}
+    .view-toggles{display:flex;gap:8px}
+    .vtog{padding:8px 12px;border:1px solid var(--gray-light);border-radius:2px;background:#fff;cursor:pointer;font-size:13px;transition:var(--transition)}
+    .vtog.active,.vtog:hover{background:var(--navy);color:#fff;border-color:var(--navy)}
+    .no-results{text-align:center;padding:64px 20px;color:var(--gray-text)}
+    .no-results h3{font-family:'Playfair Display',serif;font-size:24px;color:var(--navy);margin-bottom:12px}
+    @media(max-width:1024px){.filter-panel{grid-template-columns:repeat(2,1fr)}.listings-grid-3{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:768px){.filter-panel{grid-template-columns:1fr}.listings-grid-3{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <div class="breadcrumb"><a href="../index.html">Home</a><span>/</span>Listings</div>
+    <span class="section-label">Available Properties</span>
+    <h1>Current Listings</h1>
+    <p>Browse all available commercial properties across Charlotte and the surrounding metro area.</p>
+  </div>
+</div>
+
+<section class="section"><div class="section-inner">
+  <div class="filter-panel">
+    <div class="fp-group"><label>Property Type</label><select id="f-type"><option value="all">All Types</option><option>Office</option><option>Retail</option><option>Industrial</option><option>Land</option><option>Multi-Family</option><option>Mixed Use</option></select></div>
+    <div class="fp-group"><label>Min Price</label><select id="f-min"><option value="0">No Min</option><option value="250000">$250,000</option><option value="500000">$500,000</option><option value="1000000">$1,000,000</option><option value="2000000">$2,000,000</option></select></div>
+    <div class="fp-group"><label>Max Price</label><select id="f-max"><option value="99999999">No Max</option><option value="500000">$500,000</option><option value="1000000">$1,000,000</option><option value="2000000">$2,000,000</option><option value="5000000">$5,000,000</option></select></div>
+    <div class="fp-group"><label>Neighborhood</label><select id="f-nb"><option value="all">All Areas</option><option>Uptown</option><option>South End</option><option>NoDa</option><option>Ballantyne</option><option>Steele Creek</option><option>University City</option><option>Concord</option><option>Huntersville</option></select></div>
+    <div class="fp-group"><label>&nbsp;</label><button class="btn btn-navy" onclick="applyFilters()" style="width:100%;padding:10px 16px">Search</button></div>
+  </div>
+
+  <div class="results-bar">
+    <div class="results-count">Showing <strong id="resultCount">6</strong> properties</div>
+    <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+      <select id="f-sort" onchange="applyFilters()" style="padding:8px 14px;border:1px solid var(--gray-light);border-radius:2px;font-family:'DM Sans',sans-serif;font-size:13px;outline:none">
+        <option value="newest">Newest First</option>
+        <option value="price-asc">Price: Low → High</option>
+        <option value="price-desc">Price: High → Low</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="listings-grid-3" id="listingsGrid"></div>
+  <div id="noResults" class="no-results" style="display:none"><h3>No Properties Found</h3><p>Try adjusting your filters or <a href="../pages/contact.html" style="color:var(--gold)">contact us</a> for off-market opportunities.</p></div>
+</div></section>
+
+<div class="cta-band" style="margin-top:0">
+  <h2>Don't See What You're Looking For?</h2>
+  <p>We have access to off-market and pocket listings. Contact us to discuss your specific needs.</p>
+  <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap">
+    <a href="../pages/contact.html" class="btn btn-gold">Contact Waleed</a>
+    <a href="../pages/buy.html" class="btn btn-outline-white">Buyer's Guide</a>
+  </div>
+</div>
+
+<script src="../js/listings-data.js"></script><script src="../js/shared.js"></script>
+<script>
+  renderNavbar('listings'); renderFooter(); initReveal();
+
+  function renderAll(list) {
+    const grid = document.getElementById('listingsGrid');
+    const none = document.getElementById('noResults');
+    grid.innerHTML = '';
+    if (list.length === 0) { none.style.display = 'block'; document.getElementById('resultCount').textContent = '0'; return; }
+    none.style.display = 'none';
+    document.getElementById('resultCount').textContent = list.length;
+    list.forEach(l => grid.insertAdjacentHTML('beforeend', renderListingCard(l)));
+    initReveal();
+  }
+
+  function applyFilters() {
+    const type = document.getElementById('f-type').value;
+    const minP = +document.getElementById('f-min').value;
+    const maxP = +document.getElementById('f-max').value;
+    const nb   = document.getElementById('f-nb').value;
+    const sort = document.getElementById('f-sort').value;
+    let result = LISTINGS.filter(l => {
+      if (type !== 'all' && l.type !== type) return false;
+      if (l.price < minP || l.price > maxP) return false;
+      if (nb !== 'all' && l.neighborhood !== nb) return false;
+      return true;
+    });
+    if (sort === 'price-asc') result.sort((a,b) => a.price - b.price);
+    else if (sort === 'price-desc') result.sort((a,b) => b.price - a.price);
+    renderAll(result);
+  }
+
+  // Handle URL params (from homepage search / neighborhood clicks)
+  const params = new URLSearchParams(window.location.search);
+  if (params.get('q')) {
+    const q = params.get('q').toLowerCase();
+    renderAll(LISTINGS.filter(l => l.fullAddress.toLowerCase().includes(q) || l.neighborhood.toLowerCase().includes(q) || l.type.toLowerCase().includes(q)));
+  } else if (params.get('neighborhood')) {
+    const nb = params.get('neighborhood');
+    document.getElementById('f-nb').value = nb;
+    applyFilters();
+  } else {
+    renderAll(LISTINGS);
+  }
+</script>
+</body></html>
